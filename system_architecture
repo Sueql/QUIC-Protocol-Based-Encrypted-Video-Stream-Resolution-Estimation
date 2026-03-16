@@ -1,0 +1,79 @@
+// QUIC视频流分辨率估计系统架构图
+digraph {
+	rankdir=TB
+	node [fillcolor=white shape=box style="rounded,filled"]
+	fontname="Microsoft YaHei" fontsize=14
+	node [fillcolor=lightblue shape=box style=filled]
+	title [label="QUIC视频流分辨率估计系统"]
+	node [fillcolor=lightgrey shape=box style=filled]
+	data [label="数据处理模块"]
+	feature [label="特征补全模块"]
+	model [label="模型预测模块"]
+	ui [label="用户界面模块"]
+	log [label="日志管理模块"]
+	node [fillcolor=white shape=box style=filled]
+	subgraph cluster_data {
+		label="数据处理模块" style=rounded
+		data_0 [label="数据预处理
+- 格式标准化
+- 类型转换"]
+		data_1 [label="特征工程
+- 特征提取
+- 特征验证"]
+		data_2 [label="数据标准化
+- 归一化处理
+- 异常值处理"]
+	}
+	subgraph cluster_feature {
+		label="特征补全模块" style=rounded
+		feature_0 [label="相似度计算
+- 欧氏距离计算
+- 加权距离计算"]
+		feature_1 [label="补全策略
+- 最近邻补全
+- 异常检测"]
+		feature_2 [label="补全验证
+- 有效性检查
+- 结果验证"]
+	}
+	subgraph cluster_model {
+		label="模型预测模块" style=rounded
+		model_0 [label="小模型预测
+- 快速预测
+- 置信度计算"]
+		model_1 [label="大模型预测
+- 随机森林
+- 特征重要性"]
+		model_2 [label="协同决策
+- 模型切换
+- 结果整合"]
+	}
+	subgraph cluster_ui {
+		label="用户界面模块" style=rounded
+		ui_0 [label="特征输入界面
+- 双列布局
+- 实时验证"]
+		ui_1 [label="结果展示
+- 预测结果
+- 模型信息"]
+		ui_2 [label="操作控制
+- 功能按钮
+- 批量处理"]
+	}
+	subgraph cluster_log {
+		label="日志管理模块" style=rounded
+		log_0 [label="预测记录
+- 时间戳记录
+- 特征记录"]
+		log_1 [label="结果导出
+- Excel导出
+- CSV导出"]
+		log_2 [label="错误追踪
+- 异常记录
+- 运行监控"]
+	}
+	data -> feature
+	feature -> model
+	model -> ui
+	ui -> log
+}
